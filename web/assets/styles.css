@@ -1,0 +1,528 @@
+/* ══════════════════════════════════════════════════════════
+   Musica — pantalla inicial
+   Aguas someras, luz atravesando la superficie.
+   ══════════════════════════════════════════════════════════ */
+
+:root {
+  /* Columna de agua, de la superficie al fondo */
+  --surface:  #5cbde4;
+  --shallow:  #2f8cc4;
+  --mid:      #14608f;
+  --deep:     #0a3d68;
+  --abyss:    #062741;
+
+  /* Luz y espuma */
+  --foam:     #d8f6f4;
+  --aqua:     #7fdfe0;
+  --sun:      #fff4da;
+
+  --ink:      #f0fbff;
+  --ink-soft: rgba(226, 247, 255, .72);
+  --ink-mute: rgba(203, 236, 250, .48);
+
+  --glass:        rgba(190, 236, 250, .085);
+  --glass-strong: rgba(200, 242, 255, .145);
+  --edge:         rgba(206, 244, 255, .26);
+  --edge-lit:     rgba(226, 252, 255, .62);
+
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --sans:  "Jost", "Avenir Next", sans-serif;
+  --mono:  "JetBrains Mono", ui-monospace, monospace;
+
+  --ease-water: cubic-bezier(.22, .61, .28, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { height: 100%; }
+
+body {
+  min-height: 100%;
+  margin: 0;
+  background: var(--deep);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ── Capas del mar ──────────────────────────────────────── */
+
+.sea {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sea > * { position: absolute; inset: 0; }
+
+/* Gradiente de profundidad + calidez del sol en lo alto */
+.sea__water {
+  background:
+    radial-gradient(120% 62% at 50% -14%, rgba(255, 249, 227, .48) 0%, rgba(255, 249, 227, 0) 58%),
+    radial-gradient(90% 48% at 14% 4%, rgba(146, 232, 235, .34) 0%, rgba(146, 232, 235, 0) 62%),
+    linear-gradient(
+      180deg,
+      var(--surface)  0%,
+      var(--shallow) 17%,
+      var(--mid)     43%,
+      var(--deep)    72%,
+      var(--abyss)  100%
+    );
+}
+
+/* Cáusticas: la red de luz que dibuja el oleaje */
+.sea__caustics {
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: soft-light;
+  will-change: transform;
+}
+
+.sea__caustics--far {
+  opacity: .5;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0,0,0,.55) 42%, transparent 82%);
+          mask-image: linear-gradient(180deg, #000 0%, rgba(0,0,0,.55) 42%, transparent 82%);
+  animation: drift-far 34s var(--ease-water) infinite alternate;
+}
+
+.sea__caustics--near {
+  opacity: .34;
+  mix-blend-mode: screen;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0,0,0,.4) 34%, transparent 66%);
+          mask-image: linear-gradient(180deg, #000 0%, rgba(0,0,0,.4) 34%, transparent 66%);
+  animation: drift-near 23s var(--ease-water) infinite alternate;
+}
+
+@keyframes drift-far {
+  from { transform: translate3d(-2.5%, -1.5%, 0) scale(1.08); }
+  to   { transform: translate3d( 2.5%,  1.5%, 0) scale(1.14); }
+}
+@keyframes drift-near {
+  from { transform: translate3d( 3%, 1%, 0) scale(1.16); }
+  to   { transform: translate3d(-3%, -1%, 0) scale(1.24); }
+}
+
+/* Columnas de luz descendiendo desde la superficie */
+.sea__rays {
+  top: -22%;
+  height: 132%;
+  background: repeating-linear-gradient(
+    99deg,
+    transparent            0px,
+    transparent           42px,
+    rgba(255, 250, 232, .10) 52px,
+    rgba(255, 252, 240, .17) 72px,
+    rgba(255, 250, 232, .07) 96px,
+    transparent          126px,
+    transparent          214px
+  );
+  filter: blur(22px);
+  mix-blend-mode: screen;
+  opacity: .8;
+  -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,.95) 0%, rgba(0,0,0,.5) 38%, transparent 74%);
+          mask-image: linear-gradient(180deg, rgba(0,0,0,.95) 0%, rgba(0,0,0,.5) 38%, transparent 74%);
+  animation: sway 26s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes sway {
+  from { transform: translateX(-4%) skewX(-1.6deg) scaleY(1);    opacity: .62; }
+  to   { transform: translateX( 4%) skewX( 1.6deg) scaleY(1.06); opacity: .92; }
+}
+
+/* Partículas en suspensión */
+.sea__motes { width: 100%; height: 100%; opacity: .72; }
+
+/* Oscurecimiento de los bordes: la mirada cae al centro */
+.sea__depth {
+  background: radial-gradient(128% 92% at 50% 34%, transparent 42%, rgba(4, 26, 46, .58) 100%);
+}
+
+/* Grano finísimo, para que nada parezca plástico */
+.sea__grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+  opacity: .055;
+  mix-blend-mode: overlay;
+}
+
+/* ── Escenario ──────────────────────────────────────────── */
+
+.stage {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(3.5rem, 9vh, 7rem);
+  padding: clamp(3rem, 9vh, 6rem) clamp(1.5rem, 5vw, 4rem);
+}
+
+/* ── Cabecera ───────────────────────────────────────────── */
+
+.mast {
+  text-align: center;
+  animation: emerge 1.5s var(--ease-water) both;
+}
+
+.mast__mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(.85rem, 1.6vw, 1.35rem);
+}
+
+.mast__glyph {
+  width: clamp(30px, 3.4vw, 42px);
+  height: auto;
+  overflow: visible;
+  flex: none;
+}
+.glyph-ring {
+  fill: none;
+  stroke: var(--aqua);
+  stroke-width: 1.1;
+  opacity: .6;
+  transform-origin: 20px 20px;
+  animation: halo 7s ease-in-out infinite;
+}
+.glyph-note {
+  fill: none;
+  stroke: var(--foam);
+  stroke-width: 2.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.glyph-head { fill: var(--foam); }
+
+@keyframes halo {
+  0%, 100% { transform: scale(1);    opacity: .45; }
+  50%      { transform: scale(1.09); opacity: .85; }
+}
+
+.mast__title {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(3.4rem, 11vw, 7.5rem);
+  line-height: .9;
+  letter-spacing: .012em;
+  color: #fff;
+  text-shadow:
+    0 0 42px rgba(180, 240, 255, .34),
+    0 2px 1px rgba(6, 40, 68, .32);
+}
+
+.mast__tagline {
+  margin: clamp(.9rem, 2vh, 1.4rem) 0 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(1.05rem, 2.2vw, 1.5rem);
+  color: var(--ink-soft);
+  letter-spacing: .015em;
+}
+
+.mast__meta {
+  margin: clamp(1.5rem, 3.4vh, 2.4rem) 0 0;
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  font-family: var(--mono);
+  font-weight: 300;
+  font-size: .688rem;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+
+.dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--aqua);
+  box-shadow: 0 0 0 0 rgba(127, 223, 224, .55);
+  animation: pulse 3.4s ease-out infinite;
+}
+
+@keyframes pulse {
+  0%       { box-shadow: 0 0 0 0 rgba(127, 223, 224, .5); }
+  70%,100% { box-shadow: 0 0 0 9px rgba(127, 223, 224, 0); }
+}
+
+/* ── Rejilla de módulos ─────────────────────────────────── */
+
+.deck {
+  display: grid;
+  /* auto-fit: las pistas sobrantes colapsan, así una sola tarjeta queda centrada */
+  grid-template-columns: repeat(auto-fit, minmax(276px, 336px));
+  justify-content: center;
+  gap: clamp(1.25rem, 2.4vw, 2rem);
+  width: 100%;
+  max-width: 1120px;
+}
+
+/* ── El módulo ──────────────────────────────────────────── */
+
+.module {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    transform .62s var(--ease-water),
+    filter    .62s var(--ease-water);
+  animation: surface 1.7s var(--ease-water) .34s both;
+}
+
+/* Un hueco reservado responde al roce, pero no promete un destino */
+.module--vacant { cursor: default; }
+
+/* Cristal sumergido */
+.module__glass {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  border-radius: inherit;
+  background:
+    linear-gradient(158deg, var(--glass-strong) 0%, var(--glass) 46%, rgba(10, 52, 88, .16) 100%);
+  border: 1px solid var(--edge);
+  backdrop-filter: blur(16px) saturate(155%);
+  -webkit-backdrop-filter: blur(16px) saturate(155%);
+  box-shadow:
+    0 26px 58px -22px rgba(3, 22, 42, .68),
+    0 2px 12px rgba(3, 22, 42, .22),
+    inset 0 1px 0 rgba(236, 253, 255, .38),
+    inset 0 -22px 44px -30px rgba(120, 216, 232, .38);
+  transition: border-color .5s var(--ease-water), box-shadow .62s var(--ease-water);
+}
+
+/* Reflejo que recorre el cristal */
+.module__sheen {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+.module__sheen::before {
+  content: "";
+  position: absolute;
+  inset: -60% -120%;
+  background: linear-gradient(
+    104deg,
+    transparent 38%,
+    rgba(233, 253, 255, .13) 47%,
+    rgba(255, 255, 255, .24) 50%,
+    rgba(233, 253, 255, .11) 53%,
+    transparent 62%
+  );
+  transform: translateX(-38%);
+  animation: glint 11s var(--ease-water) infinite;
+}
+
+@keyframes glint {
+  0%, 62%, 100% { transform: translateX(-42%); }
+  84%           { transform: translateX( 42%); }
+}
+
+.module__body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: clamp(1.3rem, 2.4vw, 1.75rem);
+}
+
+.module__index {
+  font-family: var(--mono);
+  font-size: .625rem;
+  font-weight: 400;
+  letter-spacing: .28em;
+  color: var(--ink-mute);
+  transition: color .45s var(--ease-water);
+}
+
+/* Hueco vacío: la marca de lo que vendrá */
+.module__slot {
+  margin: auto auto .1rem;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px dashed rgba(200, 240, 252, .3);
+  transition: border-color .5s var(--ease-water), transform .62s var(--ease-water);
+}
+.module__slot svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: var(--foam);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  opacity: .68;
+  transition: opacity .45s var(--ease-water), transform .62s var(--ease-water);
+}
+
+.module__name {
+  margin-top: auto;
+  font-family: var(--serif);
+  font-size: 1.72rem;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: .01em;
+  color: #fff;
+}
+
+.module__desc {
+  margin-top: .42rem;
+  font-size: .82rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
+  max-width: 30ch;
+}
+
+.module__foot {
+  margin-top: clamp(.9rem, 2vw, 1.2rem);
+  padding-top: .78rem;
+  border-top: 1px solid rgba(200, 240, 252, .15);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.module__state {
+  font-family: var(--mono);
+  font-size: .625rem;
+  font-weight: 300;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+
+.module__arrow {
+  font-size: 1rem;
+  color: var(--aqua);
+  opacity: .32;
+  transform: translateX(-4px);
+  transition: opacity .45s var(--ease-water), transform .5s var(--ease-water);
+}
+
+/* Al acercarse */
+.module:hover,
+.module:focus-visible {
+  transform: translateY(-7px);
+  outline: none;
+}
+.module:hover .module__glass,
+.module:focus-visible .module__glass {
+  border-color: var(--edge-lit);
+  box-shadow:
+    0 40px 74px -26px rgba(3, 22, 42, .74),
+    0 0 34px -6px rgba(127, 223, 224, .3),
+    inset 0 1px 0 rgba(240, 254, 255, .55),
+    inset 0 -26px 52px -30px rgba(140, 230, 240, .5);
+}
+.module:hover .module__index,
+.module:focus-visible .module__index { color: var(--aqua); }
+.module:hover .module__slot,
+.module:focus-visible .module__slot {
+  border-color: rgba(127, 223, 224, .62);
+  transform: scale(1.07);
+}
+.module:hover .module__slot svg,
+.module:focus-visible .module__slot svg { opacity: 1; transform: scale(1.14); }
+.module:hover .module__arrow,
+.module:focus-visible .module__arrow { opacity: .95; transform: translateX(0); }
+
+.module:focus-visible .module__glass {
+  outline: 1px solid var(--aqua);
+  outline-offset: 3px;
+}
+
+.module:active { transform: translateY(-3px) scale(.993); }
+
+/* Un módulo con la GPU ocupada late */
+.module__pulso {
+  position: absolute;
+  top: clamp(1.3rem, 2.4vw, 1.75rem);
+  right: clamp(1.3rem, 2.4vw, 1.75rem);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--aqua);
+  opacity: 0;
+  transition: opacity .5s var(--ease-water);
+}
+.module--activo .module__pulso {
+  opacity: 1;
+  animation: pulse 1.4s ease-out infinite;
+}
+.module--activo .module__glass {
+  border-color: rgba(127, 223, 224, .5);
+  box-shadow:
+    0 30px 62px -24px rgba(3, 22, 42, .7),
+    0 0 28px -8px rgba(127, 223, 224, .35),
+    inset 0 1px 0 rgba(240, 254, 255, .45);
+}
+
+/* Onda al pulsar */
+.ripple {
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  border: 1px solid rgba(216, 246, 244, .55);
+  transform: translate(-50%, -50%) scale(0);
+  animation: ripple .95s var(--ease-water) forwards;
+  pointer-events: none;
+}
+@keyframes ripple {
+  to { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+}
+
+/* ── Entradas ───────────────────────────────────────────── */
+
+@keyframes emerge {
+  from { opacity: 0; transform: translateY(20px); filter: blur(11px); }
+  to   { opacity: 1; transform: none;             filter: blur(0); }
+}
+
+@keyframes surface {
+  from { opacity: 0; transform: translateY(38px) scale(.965); filter: blur(15px); }
+  to   { opacity: 1; transform: none;                         filter: blur(0); }
+}
+
+/* ── Ajustes finos ──────────────────────────────────────── */
+
+@media (max-width: 480px) {
+  .deck { grid-template-columns: minmax(0, 1fr); }
+  .module { aspect-ratio: 5 / 4; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+  }
+  .sea__motes { display: none; }
+}
+
+::selection { background: rgba(127, 223, 224, .3); color: #fff; }
