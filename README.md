@@ -16,6 +16,20 @@ elección de modelo: **todo lo que se usa permite uso comercial**.
 | ![Canto](docs/capturas/03-canto.png) | ![En móvil](docs/capturas/04-voz-movil.png) |
 | **02 · Canto con tu voz** — separación, conversión de timbre y remezcla. | La interfaz responde en móvil. |
 
+> ### Este código lo escribió una IA
+>
+> No escribí ni una línea de este repositorio. Lo escribió **Claude**,
+> dirigido por mí a lo largo de varias sesiones. Yo puse el objetivo, las
+> restricciones que no se negocian y el criterio de cuándo algo estaba mal; la
+> IA puso el código.
+>
+> La crónica de la construcción, **narrada por la propia IA** —con los errores
+> que cometió y lo que hubo que tirar—, está en
+> [docs/COMO-SE-CONSTRUYO.md](docs/COMO-SE-CONSTRUYO.md).
+>
+> Uno de los seis proyectos de
+> [laboratorio-ia-local](https://github.com/femogo/laboratorio-ia-local).
+
 ---
 
 ## Arquitectura
