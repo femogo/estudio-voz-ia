@@ -1,0 +1,284 @@
+/* ══════════════════════════════════════════════════════════
+   Módulo de canto — lo que sólo es de aquí.
+   El chrome común está en /assets/modulo.css.
+   ══════════════════════════════════════════════════════════ */
+
+/* ── Aviso legal ────────────────────────────────────────── */
+
+/* Una línea, no un muro: se lee de pasada y no se interpone. */
+.legal {
+  position: relative;
+  z-index: 1;
+  max-width: 1180px;
+  margin: -.6rem auto 1.6rem;
+  padding: 0 clamp(1rem, 4vw, 2.5rem);
+  font-size: .78rem;
+  line-height: 1.5;
+  color: rgba(205, 243, 240, .5);
+}
+
+/* ── Pistas bajo cada control ───────────────────────────── */
+
+/* La explicación de una línea de cada parámetro. Va debajo y en gris
+   para que se pueda ignorar en cuanto se sabe lo que hace. */
+.campo__pista {
+  margin: .3rem 0 0;
+  font-size: .74rem;
+  line-height: 1.45;
+  color: rgba(205, 243, 240, .46);
+  min-height: 1.05rem;
+}
+
+/* ── Pestañas de los dos flujos ─────────────────────────── */
+
+.pestanas {
+  display: flex;
+  gap: .3rem;
+  margin-bottom: 1.15rem;
+  padding: .25rem;
+  border-radius: 999px;
+  background: rgba(8, 40, 62, .38);
+  border: 1px solid rgba(200, 240, 252, .1);
+}
+
+.pestana {
+  flex: 1;
+  padding: .5rem .7rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(205, 243, 240, .62);
+  font-family: var(--sans);
+  font-size: .78rem;
+  letter-spacing: .02em;
+  cursor: pointer;
+  transition: background .22s ease, color .22s ease;
+}
+
+.pestana:hover { color: var(--foam); }
+
+.pestana--activa {
+  background: rgba(127, 223, 224, .16);
+  color: var(--foam);
+  box-shadow: inset 0 0 0 1px rgba(127, 223, 224, .28);
+}
+
+.pestana:focus-visible {
+  outline: 2px solid var(--aqua);
+  outline-offset: 2px;
+}
+
+/* ── Interruptores ──────────────────────────────────────── */
+
+.interruptor {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  cursor: pointer;
+  font-size: .84rem;
+  color: rgba(205, 243, 240, .82);
+}
+
+.interruptor input {
+  appearance: none;
+  width: 2.15rem;
+  height: 1.15rem;
+  flex: none;
+  border-radius: 999px;
+  background: rgba(8, 40, 62, .7);
+  border: 1px solid rgba(200, 240, 252, .18);
+  position: relative;
+  cursor: pointer;
+  transition: background .22s ease, border-color .22s ease;
+}
+
+.interruptor input::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: .16rem;
+  width: .78rem;
+  height: .78rem;
+  border-radius: 50%;
+  background: rgba(205, 243, 240, .55);
+  transform: translateY(-50%);
+  transition: transform .22s ease, background .22s ease;
+}
+
+.interruptor input:checked {
+  background: rgba(127, 223, 224, .28);
+  border-color: rgba(127, 223, 224, .5);
+}
+
+.interruptor input:checked::after {
+  transform: translate(.95rem, -50%);
+  background: var(--foam);
+}
+
+.interruptor input:focus-visible {
+  outline: 2px solid var(--aqua);
+  outline-offset: 2px;
+}
+
+/* ── Ajustes plegables ──────────────────────────────────── */
+
+.ajustes {
+  border: 1px solid rgba(200, 240, 252, .11);
+  border-radius: 14px;
+  background: rgba(8, 40, 62, .22);
+  padding: 0 .9rem;
+}
+
+.ajustes summary {
+  padding: .7rem 0;
+  cursor: pointer;
+  font-family: var(--mono);
+  font-size: .64rem;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: var(--aqua);
+  list-style: none;
+}
+
+.ajustes summary::-webkit-details-marker { display: none; }
+
+.ajustes summary::before {
+  content: '+ ';
+  opacity: .7;
+}
+
+.ajustes[open] summary::before { content: '– '; }
+
+.ajustes__cuerpo {
+  display: flex;
+  flex-direction: column;
+  gap: .9rem;
+  padding: .3rem 0 1rem;
+}
+
+/* ── Tesitura del material ──────────────────────────────── */
+
+.tesitura {
+  display: flex;
+  flex-direction: column;
+  gap: .6rem;
+  padding: .85rem;
+  border-radius: 14px;
+  background: rgba(8, 40, 62, .3);
+  border: 1px solid rgba(200, 240, 252, .1);
+}
+
+.tesitura__cabeza {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem;
+}
+
+/* El sello y las medidas vienen de /assets/modulo.css; aquí sólo van los
+   veredictos de este módulo. */
+.sello--canta        { color: var(--bien);  background: rgba(127, 223, 224, .1); }
+.sello--habla        { color: var(--medio); background: rgba(255, 210, 160, .1); }
+.sello--insuficiente { color: var(--mal);   background: rgba(255, 157, 146, .1); }
+
+/* ── Lista de voces ─────────────────────────────────────── */
+
+.voces {
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+  margin-top: 1.15rem;
+}
+
+.voz {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding: .7rem .85rem;
+  border-radius: 14px;
+  background: rgba(8, 40, 62, .3);
+  border: 1px solid rgba(200, 240, 252, .1);
+}
+
+.voz--entrenando { border-color: rgba(127, 223, 224, .32); }
+.voz--fallida { border-color: rgba(255, 157, 146, .3); }
+
+.voz__cuerpo { flex: 1; min-width: 0; }
+
+.voz__nombre {
+  display: block;
+  font-size: .92rem;
+  color: var(--foam);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Minutos, épocas y tesitura: lo que se guardó con el modelo. */
+.voz__datos {
+  margin: .18rem 0 0;
+  font-family: var(--mono);
+  font-size: .6rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: rgba(205, 243, 240, .44);
+}
+
+.voz__datos span + span::before {
+  content: '·';
+  margin: 0 .4rem;
+  opacity: .55;
+}
+
+/* ── Ficheros de un trabajo ─────────────────────────────── */
+
+.piezas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+  margin-top: .6rem;
+}
+
+.pieza {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  padding: .3rem .6rem;
+  border-radius: 999px;
+  background: rgba(8, 40, 62, .5);
+  border: 1px solid rgba(200, 240, 252, .12);
+  color: rgba(205, 243, 240, .78);
+  font-family: var(--mono);
+  font-size: .6rem;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: border-color .2s ease, color .2s ease;
+}
+
+.pieza:hover, .pieza:focus-visible {
+  border-color: rgba(127, 223, 224, .42);
+  color: var(--foam);
+}
+
+.pieza--principal {
+  background: rgba(127, 223, 224, .14);
+  border-color: rgba(127, 223, 224, .32);
+  color: var(--foam);
+}
+
+/* ── Detalle del entrenamiento en curso ─────────────────── */
+
+.epocas {
+  margin: .3rem 0 0;
+  font-family: var(--mono);
+  font-size: .6rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--aqua);
+}
+
+@media (max-width: 760px) {
+  .legal { margin-bottom: 1.2rem; }
+  .tesitura__cabeza { flex-direction: column; align-items: stretch; }
+}
