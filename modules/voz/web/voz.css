@@ -1,0 +1,110 @@
+/* ══════════════════════════════════════════════════════════
+   Módulo de voz — lo que sólo es de aquí.
+   El chrome común está en /assets/modulo.css.
+   ══════════════════════════════════════════════════════════ */
+
+/* ── Perfiles ───────────────────────────────────────────── */
+
+.perfiles { margin-top: 1.5rem; display: flex; flex-direction: column; gap: .8rem; }
+
+.perfil {
+  border-radius: 14px;
+  border: 1px solid rgba(200, 240, 252, .14);
+  background: rgba(6, 38, 66, .22);
+  overflow: hidden;
+}
+
+.perfil__cabeza {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding: .85rem 1rem;
+  cursor: pointer;
+  user-select: none;
+}
+.perfil__cabeza:hover { background: rgba(20, 96, 143, .2); }
+
+.perfil__nombre {
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  color: #fff;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.perfil__cuenta {
+  font-family: var(--mono);
+  font-size: .58rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+.perfil__flecha {
+  color: var(--aqua);
+  opacity: .5;
+  transition: transform .4s var(--ease-water);
+  font-size: .8rem;
+}
+.perfil.abierto .perfil__flecha { transform: rotate(90deg); opacity: 1; }
+
+.perfil__detalle { display: none; padding: 0 1rem 1rem; }
+.perfil.abierto .perfil__detalle { display: block; }
+
+.muestra {
+  padding: .85rem 0;
+  border-top: 1px solid rgba(200, 240, 252, .11);
+}
+.muestra__alto {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  flex-wrap: wrap;
+}
+.muestra__nombre {
+  flex: 1;
+  min-width: 0;
+  font-size: .84rem;
+  color: var(--ink-soft);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sello--utilizable { color: var(--bien);  background: rgba(127, 223, 224, .1); }
+.sello--mejorable  { color: var(--medio); background: rgba(255, 210, 160, .1); }
+.sello--inservible { color: var(--mal);   background: rgba(255, 157, 146, .1); }
+
+.motivos { margin: .6rem 0 0; padding: 0; list-style: none; }
+.motivos li {
+  position: relative;
+  padding-left: .9rem;
+  font-size: .8rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  margin-bottom: .25rem;
+}
+.motivos li::before {
+  content: "";
+  position: absolute;
+  left: 0; top: .58em;
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: var(--aqua);
+  opacity: .55;
+}
+.motivos--consejo li::before { background: var(--medio); }
+
+
+/* ── Lectura ────────────────────────────────────────────── */
+
+.lectura { display: flex; flex-direction: column; gap: 1.1rem; }
+
+
+.perfil__pie {
+  padding-top: .85rem;
+  border-top: 1px solid rgba(200, 240, 252, .11);
+  display: flex;
+  justify-content: flex-end;
+}

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clonación de voz — Musica</title>
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='13' fill='none' stroke='%237fdfe0' stroke-width='2'/><path d='M11 21V11l10-2v10' fill='none' stroke='%23cdf3f0' stroke-width='2'/></svg>">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/styles.css">
+<link rel="stylesheet" href="/assets/modulo.css">
+<link rel="stylesheet" href="./voz.css">
+</head>
+<body class="pagina-modulo">
+
+<!-- ── El mar ─────────────────────────────────────────────── -->
+<div class="sea" aria-hidden="true">
+  <div class="sea__water"></div>
+
+  <svg class="sea__caustics sea__caustics--far" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+    <filter id="caustic-far" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.0130 0.0205" numOctaves="2" seed="7" result="n">
+        <animate attributeName="baseFrequency" dur="41s" repeatCount="indefinite"
+                 values="0.0130 0.0205;0.0163 0.0172;0.0130 0.0205"/>
+      </feTurbulence>
+      <feColorMatrix in="n" type="luminanceToAlpha" result="l"/>
+      <feComponentTransfer in="l" result="ridges">
+        <feFuncA type="table" tableValues="0 0 0.08 1 0.08 0 0"/>
+      </feComponentTransfer>
+      <feFlood flood-color="#dffbff" result="c"/>
+      <feComposite in="c" in2="ridges" operator="in" result="lit"/>
+      <feGaussianBlur in="lit" stdDeviation="1.2"/>
+    </filter>
+    <rect width="1200" height="800" filter="url(#caustic-far)"/>
+  </svg>
+
+  <svg class="sea__caustics sea__caustics--near" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+    <filter id="caustic-near" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.0055 0.0092" numOctaves="2" seed="23" result="n">
+        <animate attributeName="baseFrequency" dur="29s" repeatCount="indefinite"
+                 values="0.0055 0.0092;0.0072 0.0074;0.0055 0.0092"/>
+      </feTurbulence>
+      <feColorMatrix in="n" type="luminanceToAlpha" result="l"/>
+      <feComponentTransfer in="l" result="ridges">
+        <feFuncA type="table" tableValues="0 0 0 1 0 0 0"/>
+      </feComponentTransfer>
+      <feFlood flood-color="#ffffff" result="c"/>
+      <feComposite in="c" in2="ridges" operator="in" result="lit"/>
+      <feGaussianBlur in="lit" stdDeviation="1.8"/>
+    </filter>
+    <rect width="1200" height="800" filter="url(#caustic-near)"/>
+  </svg>
+
+  <div class="sea__rays"></div>
+  <canvas class="sea__motes" id="motes"></canvas>
+  <div class="sea__depth"></div>
+  <div class="sea__grain"></div>
+</div>
+
+<!-- ── Contenido ──────────────────────────────────────────── -->
+<div class="modulo">
+
+  <header class="cabecera">
+    <a class="volver" href="/">
+      <span aria-hidden="true">←</span> Musica
+    </a>
+    <div class="cabecera__titulo">
+      <span class="cabecera__indice">01</span>
+      <h1>Clonación de voz</h1>
+    </div>
+    <p class="cabecera__estado" id="estado-gpu">
+      <span class="dot"></span><span id="estado-texto">consultando…</span>
+    </p>
+  </header>
+
+  <main class="paneles">
+
+    <!-- ── Perfiles ─────────────────────────────────────── -->
+    <section class="panel" id="panel-perfiles" style="--retraso:.15s">
+      <span class="panel__glass"></span>
+      <div class="panel__cuerpo">
+        <header class="panel__cabeza">
+          <h2>Perfiles de voz</h2>
+          <p class="panel__nota">Cada perfil guarda una o varias grabaciones. Se usará la mejor como referencia.</p>
+        </header>
+
+        <form class="alta" id="alta-perfil">
+          <div class="campo">
+            <label for="perfil-nombre">Nombre</label>
+            <input type="text" id="perfil-nombre" name="nombre" maxlength="80"
+                   placeholder="Marta, narrador grave, mi voz…" required>
+          </div>
+
+          <label class="soltar" id="soltar" for="perfil-ficheros">
+            <input type="file" id="perfil-ficheros" name="ficheros" accept=".wav,.mp3,.m4a,.flac,.ogg,audio/*" multiple hidden>
+            <span class="soltar__icono" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><path d="M24 32V12m0 0-8 8m8-8 8 8M10 34v4h28v-4"/></svg>
+            </span>
+            <span class="soltar__texto">Arrastra audios aquí o pulsa para elegir</span>
+            <span class="soltar__ayuda" id="soltar-ayuda">wav · mp3 · m4a · flac · ogg</span>
+            <span class="soltar__lista" id="soltar-lista"></span>
+          </label>
+
+          <button class="boton" type="submit" id="crear-perfil">Analizar y crear perfil</button>
+
+          <div class="subida" id="subida" hidden>
+            <div class="barra"><div class="barra__avance" id="subida-avance"></div></div>
+            <p class="subida__texto" id="subida-texto"></p>
+          </div>
+
+          <p class="aviso" id="aviso-perfil" role="status"></p>
+        </form>
+
+        <div class="perfiles" id="perfiles"></div>
+      </div>
+    </section>
+
+    <!-- ── Lectura ──────────────────────────────────────── -->
+    <section class="panel" id="panel-lectura" style="--retraso:.28s">
+      <span class="panel__glass"></span>
+      <div class="panel__cuerpo">
+        <header class="panel__cabeza">
+          <h2>Lectura</h2>
+          <p class="panel__nota">Los textos largos se parten por frases y se sintetizan por partes.</p>
+        </header>
+
+        <form class="lectura" id="form-lectura">
+          <div class="campo">
+            <label for="texto">Texto</label>
+            <textarea id="texto" rows="7" maxlength="20000"
+                      placeholder="Escribe o pega aquí lo que quieres que lea…"></textarea>
+            <p class="contador"><span id="contador">0</span> caracteres · <span id="fragmentos">0</span> fragmentos</p>
+          </div>
+
+          <div class="controles">
+            <div class="campo">
+              <label for="perfil">Voz</label>
+              <select id="perfil"></select>
+            </div>
+
+            <div class="campo">
+              <label for="velocidad">Velocidad <output id="velocidad-valor">1.00×</output></label>
+              <input type="range" id="velocidad" min="0.6" max="1.6" step="0.05" value="1">
+            </div>
+
+            <div class="campo">
+              <label for="semilla">Semilla</label>
+              <div class="semilla">
+                <input type="number" id="semilla" min="0" max="2147483647" placeholder="al azar">
+                <button type="button" class="boton boton--fantasma" id="dado" title="Semilla nueva" aria-label="Semilla nueva">↻</button>
+              </div>
+            </div>
+
+            <div class="campo">
+              <label for="expresividad">Expresividad <output id="expresividad-valor">0.50</output></label>
+              <input type="range" id="expresividad" min="0.25" max="1" step="0.05" value="0.5">
+            </div>
+          </div>
+
+          <button class="boton boton--principal" type="submit" id="leer">Leer el texto</button>
+          <p class="aviso" id="aviso-lectura" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ── Biblioteca ───────────────────────────────────── -->
+    <section class="panel panel--ancho" id="panel-biblioteca" style="--retraso:.41s">
+      <span class="panel__glass"></span>
+      <div class="panel__cuerpo">
+        <header class="panel__cabeza">
+          <h2>Biblioteca</h2>
+          <p class="panel__nota">Todo lo generado, con el texto y la voz que lo produjeron.</p>
+        </header>
+        <div class="trabajos" id="trabajos">
+          <p class="vacio">Todavía no has generado nada.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="/assets/app.js" defer></script>
+<script src="./voz.js" defer></script>
+</body>
+</html>
