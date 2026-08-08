@@ -1,0 +1,29 @@
+chatterbox-tts @ git+https://github.com/resemble-ai/chatterbox.git@5de7a54aa4e5e2baadb0182dde554908b48b85c2
+demucs==4.1.0
+fastapi==0.140.7
+librosa==0.11.0
+numpy==1.26.4
+python-multipart==0.0.32
+setuptools==80.10.2
+soundfile==0.14.0
+torch==2.6.0
+torchaudio==2.6.0
+transformers==5.2.0
+uvicorn==0.51.0
+# chatterbox-tts se instala desde git: el paquete de PyPI (0.1.7) no carga el checkpoint v3.
+# .venv/bin/pip install --no-deps git+https://github.com/resemble-ai/chatterbox.git
+
+# demucs 4.1.0 (julio de 2026) es la primera que no pone techo a torch en Linux:
+# pide torch>=2.1 y entra en este entorno sin mover nada. Las versiones
+# anteriores fijaban torch<2.3 y habrían obligado a aislarla como a Applio.
+
+# RVC NO va aquí. Applio fija torch==2.11.0 y numpy==2.4.6, que no conviven
+# con lo de arriba. Vive en servicios/applio/ con su propio venv:
+#   git clone --depth 1 --branch 3.6.4 https://github.com/IAHispano/Applio.git servicios/applio
+#   python3 -m venv servicios/applio/.venv
+#   servicios/applio/.venv/bin/pip install -r servicios/applio/requirements.txt
+#   cd servicios/applio && .venv/bin/python core.py prerequisites \
+#       --pretraineds_hifigan True --models True --exe False
+
+# Sólo para pruebas/, no hace falta para que el estudio funcione.
+playwright==1.61.0

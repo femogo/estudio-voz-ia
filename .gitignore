@@ -1,0 +1,29 @@
+# Datos del estudio: perfiles de voz, audio generado, base de datos.
+data/
+
+# Applio 3.6.4 vive aparte, con su propio venv (torch 2.11, numpy 2).
+# Es software de terceros: se instala, no se versiona. Ver README §Servicios.
+servicios/applio/
+
+# Pesos de los modelos, estén donde estén.
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.bin
+*.onnx
+
+# Salidas de audio
+*.wav
+*.mp3
+*.flac
+
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+
+# Capturas de las pruebas con navegador (se regeneran con --capturas).
+# Las de docs/capturas/ sí se versionan.
+pruebas/capturas/
